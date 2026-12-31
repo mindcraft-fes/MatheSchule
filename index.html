@@ -1,1 +1,48 @@
-<!DOCTYPE html><meta charset="utf-8"><title>MatheSchule</title><p style="font:24px sans-serif;text-align:center;margin-top:30vh">MatheSchule wird gerade aufgebaut.</p>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex">
+<title>MatheSchule</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MatheSchule">
+
+<style>
+@font-face{font-family:B;src:url(Baloo2.ttf)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:B,sans-serif;color:#fff;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;user-select:none;overscroll-behavior:none;touch-action:none}
+canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+#laden,#quer{position:fixed;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:20px;background:linear-gradient(#4aa3ec,#a9dcff 55%,#7cc45a 55%,#4f9e3b)}
+#laden img{width:min(26vh,180px);border-radius:24%;box-shadow:0 10px 30px #0004}h1{margin:0;font-size:min(13vh,72px);line-height:1;text-shadow:0 4px 0 #21337d,0 0 14px #21337d}
+.b{width:min(70vw,460px);height:26px;border-radius:13px;background:#21337d;padding:4px}.b i{display:block;height:100%;width:3%;border-radius:9px;background:#ffc838;transition:width .3s}
+#t{font-size:20px;text-shadow:0 1px 4px #21337d;min-height:28px;max-width:640px}#quer{display:none;z-index:9;background:#21337d;font-size:28px}
+@media (orientation:portrait) and (pointer:coarse){#quer{display:flex}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="-1"></canvas>
+<div id="laden"><h1>MatheSchule</h1><div class="b"><i id="p"></i></div><div id="t">Die Zahlenwiese wird geladen …</div></div>
+<div id="quer"><div style="font-size:80px">📱↻</div>Dreh dein Gerät quer!</div>
+<script>
+const $=i=>document.getElementById(i),c=$('c'),mobil=matchMedia('(pointer:coarse)').matches;
+// iPhone meldet die Fläche manchmal zu niedrig, dann bliebe unten ein Streifen frei. Darum die Größe selbst setzen
+function groesse(){let w=innerWidth,h=innerHeight;if(navigator.standalone){const a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height),q=w>h,W=q?b:a,H=q?a:b;if(W-w<90&&H-h<90){w=Math.max(w,W);h=Math.max(h,H)}}
+document.documentElement.style.height=document.body.style.height=h+'px';for(const i of ['c','laden','quer']){const e=$(i);if(e){e.style.width=w+'px';e.style.height=h+'px'}}scrollTo(0,0)}
+const neu=()=>{groesse();for(const t of [120,400,1000])setTimeout(groesse,t)};neu();for(const n of ['resize','orientationchange','pageshow'])addEventListener(n,neu);if(window.visualViewport)visualViewport.addEventListener('resize',neu);
+const fehler=m=>{$('t').innerHTML='Das hat nicht geklappt: '+String(m).slice(0,220).replace(/</g,'&lt;')};
+// Unity ruft JSPI bei Fingertipps falsch auf (SuspendError, Berührungen gehen verloren). Ohne JSPI nimmt Unity seinen eingebauten Ersatzweg
+try{delete WebAssembly.promising;delete WebAssembly.Suspending}catch(e){}
+const s=document.createElement('script');s.src='Build/Web.loader.js?v=202612311405';s.onerror=()=>fehler('Datei nicht gefunden');
+s.onload=()=>createUnityInstance(c,{dataUrl:'Build/Web.data.unityweb?v=202612311405',frameworkUrl:'Build/Web.framework.js.unityweb?v=202612311405',
+codeUrl:'Build/Web.wasm.unityweb?v=202612311405',
+streamingAssetsUrl:'StreamingAssets',companyName:'MatheSchule',productName:'MatheSchule',productVersion:'0.1.0',
+matchWebGLToCanvasSize:true,devicePixelRatio:mobil?Math.min(devicePixelRatio||1,2):Math.min(devicePixelRatio||1,2),showBanner:(m,a)=>{if(a==='error')fehler(m)}},
+p=>{$('p').style.width=(3+p*97)+'%';if(p>.88)$('t').textContent='Gleich geht es los …'})
+.then(u=>{window.unity=u;$('laden').remove();}).catch(fehler);
+document.body.appendChild(s);
+// Kein künstlicher Mausklick nach einem Fingertipp (sonst zählt jeder Tipp doppelt)
+for(const n of ['touchstart','touchend','touchmove'])document.addEventListener(n,e=>{if(e.cancelable)e.preventDefault()},{passive:false});
+addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('gesturestart',e=>e.preventDefault());
+</script>
+</body>
+</html>
