@@ -37,16 +37,20 @@ function voll(){const d=document.documentElement,f=d.requestFullscreen||d.webkit
 try{const p=f.call(d,{navigationUI:'hide'});if(p&&p.then)p.then(()=>{neu();return screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')}).catch(()=>{})}catch(e){}}
 document.addEventListener('touchend',voll,{passive:true,capture:true});for(const n of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,neu);
 // Neue Version? version.txt liegt neben dieser Seite. Höchstens einmal je Version neu laden
-const VERSION='2612311446';if(VERSION!=='0')fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(/^\d{6,14}$/.test(t)&&+t>+VERSION&&!location.search.includes(t))location.replace(location.pathname+'?v='+t)}).catch(()=>{});
+const VERSION='2612311539';if(VERSION!=='0')fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(/^\d{6,14}$/.test(t)&&+t>+VERSION&&!location.search.includes(t))location.replace(location.pathname+'?v='+t)}).catch(()=>{});
+// Knopf „Nach neuer Version suchen“ in den Einstellungen
+const sage=(f,v)=>{try{window.unity&&unity.SendMessage('Spiel',f,v)}catch(e){}};let neueste='';
+window.suche=async laut=>{try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});const v=(await r.text()).trim();if(+v>+VERSION){neueste=v;sage('NeueVersion',v)}else if(laut)sage('KeineNeue','')}catch(e){if(laut)sage('KeineNeue','offline')}};
+window.aktualisiere=()=>location.replace(location.pathname+'?v='+(neueste||Date.now()));
 // Unity ruft JSPI bei Fingertipps falsch auf (SuspendError, Berührungen gehen verloren). Ohne JSPI nimmt Unity seinen eingebauten Ersatzweg
 try{delete WebAssembly.promising;delete WebAssembly.Suspending}catch(e){}
-const s=document.createElement('script');s.src='Build/Web.loader.js?v=2612311446';s.onerror=()=>fehler('Datei nicht gefunden');
-s.onload=()=>createUnityInstance(c,{dataUrl:'Build/Web.data.unityweb?v=2612311446',frameworkUrl:'Build/Web.framework.js.unityweb?v=2612311446',
-codeUrl:'Build/Web.wasm.unityweb?v=2612311446',
+const s=document.createElement('script');s.src='Build/Web.loader.js?v=2612311539';s.onerror=()=>fehler('Datei nicht gefunden');
+s.onload=()=>createUnityInstance(c,{dataUrl:'Build/Web.data.unityweb?v=2612311539',frameworkUrl:'Build/Web.framework.js.unityweb?v=2612311539',
+codeUrl:'Build/Web.wasm.unityweb?v=2612311539',
 streamingAssetsUrl:'StreamingAssets',companyName:'MatheSchule',productName:'MatheSchule',productVersion:'0.1.0',
 matchWebGLToCanvasSize:true,devicePixelRatio:mobil?Math.min(devicePixelRatio||1,2):Math.min(devicePixelRatio||1,2),showBanner:(m,a)=>{if(a==='error')fehler(m)}},
 p=>{$('p').style.width=(3+p*97)+'%';if(p>.88)$('t').textContent='Gleich geht es los …'})
-.then(u=>{window.unity=u;$('laden').remove();}).catch(fehler);
+.then(u=>{window.unity=u;$('laden').remove();setTimeout(()=>sage('MeineVersion',VERSION),1500)}).catch(fehler);
 document.body.appendChild(s);
 // Kein künstlicher Mausklick nach einem Fingertipp (sonst zählt jeder Tipp doppelt)
 for(const n of ['touchstart','touchend','touchmove'])document.addEventListener(n,e=>{if(e.cancelable)e.preventDefault()},{passive:false});
