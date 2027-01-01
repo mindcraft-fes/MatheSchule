@@ -24,6 +24,7 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 <canvas id="c" tabindex="-1"></canvas>
 <div id="laden"><img src="symbol-512.png" alt=""><h1>Zahlenwelten</h1><div class="b"><i id="p"></i></div><div id="t">Das versiegelte Buch wird geladen …</div></div>
 <div id="quer"><div style="font-size:80px">📱↻</div>Dreh dein Gerät quer!</div>
+<script src="paket.js?v=2701011517"></script>
 <script>
 const $=i=>document.getElementById(i),c=$('c'),mobil=matchMedia('(pointer:coarse)').matches;
 // iPhone meldet die Fläche manchmal zu niedrig, dann bliebe unten ein Streifen frei. Darum die Größe selbst setzen
@@ -36,17 +37,20 @@ const app=matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display
 function voll(){const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(!mobil||app||!f||document.fullscreenElement||document.webkitFullscreenElement)return;
 try{const p=f.call(d,{navigationUI:'hide'});if(p&&p.then)p.then(()=>{neu();return screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')}).catch(()=>{})}catch(e){}}
 document.addEventListener('touchend',voll,{passive:true,capture:true});for(const n of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,neu);
+// Aufgabenpaket der Lehrkraft im Link (#a=…): auf dem Gerät merken
+if(/^#[ab]=/.test(location.hash)){const h=location.hash;history.replaceState(null,'',location.pathname+location.search);Paket.lies(h).then(p=>{const n=p?Paket.merke(p):0;const e=$('t');if(e&&n)e.textContent=n+(n===1?' Aufgabe':' Aufgaben')+' von deiner Lehrkraft geladen: '+p.t;sage('Aufgabenpaket',n?n+'|'+p.t:'')})}
+window.paketLink=async()=>{const t=prompt('Füge hier den Aufgaben-Link deiner Lehrkraft ein:','');if(t===null)return;const p=await Paket.lies(t),n=p?Paket.merke(p):0;sage('Aufgabenpaket',n?n+'|'+p.t:'')};
 // Neue Version? version.txt liegt neben dieser Seite. Höchstens einmal je Version neu laden
-const VERSION='2612311828';if(VERSION!=='0')fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(/^\d{6,14}$/.test(t)&&+t>+VERSION&&!location.search.includes(t))location.replace(location.pathname+'?v='+t)}).catch(()=>{});
+const VERSION='2701011517';if(VERSION!=='0')fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(/^\d{6,14}$/.test(t)&&+t>+VERSION&&!location.search.includes(t))location.replace(location.pathname+'?v='+t)}).catch(()=>{});
 // Knopf „Nach neuer Version suchen“ in den Einstellungen
 const sage=(f,v)=>{try{window.unity&&unity.SendMessage('Spiel',f,v)}catch(e){}};let neueste='';
 window.suche=async laut=>{try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});const v=(await r.text()).trim();if(+v>+VERSION){neueste=v;sage('NeueVersion',v)}else if(laut)sage('KeineNeue','')}catch(e){if(laut)sage('KeineNeue','offline')}};
 window.aktualisiere=()=>location.replace(location.pathname+'?v='+(neueste||Date.now()));
 // Unity ruft JSPI bei Fingertipps falsch auf (SuspendError, Berührungen gehen verloren). Ohne JSPI nimmt Unity seinen eingebauten Ersatzweg
 try{delete WebAssembly.promising;delete WebAssembly.Suspending}catch(e){}
-const s=document.createElement('script');s.src='Build/Web.loader.js?v=2612311828';s.onerror=()=>fehler('Datei nicht gefunden');
-s.onload=()=>createUnityInstance(c,{dataUrl:'Build/Web.data.unityweb?v=2612311828',frameworkUrl:'Build/Web.framework.js.unityweb?v=2612311828',
-codeUrl:'Build/Web.wasm.unityweb?v=2612311828',
+const s=document.createElement('script');s.src='Build/Web.loader.js?v=2701011517';s.onerror=()=>fehler('Datei nicht gefunden');
+s.onload=()=>createUnityInstance(c,{dataUrl:'Build/Web.data.unityweb?v=2701011517',frameworkUrl:'Build/Web.framework.js.unityweb?v=2701011517',
+codeUrl:'Build/Web.wasm.unityweb?v=2701011517',
 streamingAssetsUrl:'StreamingAssets',companyName:'MatheSchule',productName:'MatheSchule',productVersion:'0.1.0',
 matchWebGLToCanvasSize:true,devicePixelRatio:mobil?Math.min(devicePixelRatio||1,2):Math.min(devicePixelRatio||1,2),showBanner:(m,a)=>{if(a==='error')fehler(m)}},
 p=>{$('p').style.width=(3+p*97)+'%';if(p>.88)$('t').textContent='Gleich geht es los …'})

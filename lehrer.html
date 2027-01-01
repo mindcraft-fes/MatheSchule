@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Zahlenwelten – Eigene Aufgaben</title><link rel="icon" href="symbol-180.png">
+<style>
+@font-face{font-family:B;src:url(Baloo2.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#eef2fb;color:#21337d;font:17px/1.45 B,system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:22px 16px 80px}h1{font-size:32px;margin:0}h2{font-size:22px;margin:0 0 12px}p{margin:6px 0}
+.k{background:#fff;border-radius:20px;padding:20px;margin-top:18px;box-shadow:0 2px 10px #21337d14}
+label{display:block;font-size:15px;color:#4a567f;margin-bottom:3px}input,select,textarea{width:100%;font:inherit;color:#21337d;border:2px solid #cfd8ee;border-radius:12px;padding:9px 12px;background:#fff}input:focus,select:focus,textarea:focus{outline:3px solid #ffc83888;border-color:#2f6fe4}
+textarea{resize:vertical}.r{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin-bottom:12px}@media(min-width:720px){.r{grid-template-columns:repeat(12,minmax(0,1fr))}.r>*{grid-column:span 12}.r>.s3{grid-column:span 3}.r>.s4{grid-column:span 4}.r>.s6{grid-column:span 6}.r>.s8{grid-column:span 8}}
+button{font:inherit;border:0;border-radius:14px;padding:11px 20px;background:#2f6fe4;color:#fff;cursor:pointer}button.h{background:#e3eafb;color:#21337d}button.g{background:#1f9d55}button.w{background:#fbdcd9;color:#b3261e;padding:6px 14px}button.k2{padding:6px 14px}button:focus-visible{outline:3px solid #ffc838}
+.z{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.f{color:#b3261e;min-height:24px}.o{color:#157a41}.gr{color:#5b6690;font-size:15px}
+li{list-style:none;display:flex;gap:12px;align-items:center;border-top:1px solid #e4e9f6;padding:11px 0}li:first-child{border:0}ul{margin:0;padding:0}li div{flex:1;min-width:0;overflow-wrap:anywhere}.m{font-size:14px;background:#e3eafb;border-radius:8px;padding:1px 9px;white-space:nowrap}
+ #qr{background:#fff;padding:10px;border-radius:12px;display:inline-block}#qr svg,#qr img{display:block;width:min(74vw,340px);height:auto}[hidden]{display:none!important}@media(max-width:719px){li{flex-wrap:wrap}li>div{flex:1 0 100%;order:-1}}
+</style>
+</head>
+<body>
+<main>
+<h1>Zahlenwelten: Eigene Aufgaben</h1>
+<section class="k" id="tor"><h2>Für Lehrkräfte</h2><form id="tf"><label for="pw">Passwort</label><div class="z"><input id="pw" type="password" autocomplete="current-password" style="max-width:340px"><button>Öffnen</button></div><p class="f" id="pm" role="alert"></p></form></section>
+<div id="innen" hidden>
+<p>Die Aufgaben erscheinen im Spiel in der gewählten Welt: beim Fangen, in Duellen und beim Befreien der Gefangenen.</p>
+<section class="k"><h2 id="ft">Neue Aufgabe</h2><form id="af">
+<div class="r"><div class="s4"><label for="w">Welt</label><select id="w"><option value="-1">Alle Welten</option><option value="0">1. Zahlental</option><option value="1">2. Marktstadt</option><option value="2">3. Vulkaninsel</option></select></div>
+<div class="s4"><label for="kl">Klasse</label><select id="kl"><option value="0">Alle Klassen</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+<div class="s4"><label for="e">Einheit (freiwillig)</label><input id="e" maxlength="12" placeholder="zum Beispiel cm²"></div>
+<div><label for="f">Aufgabe</label><textarea id="f" rows="2" maxlength="180" placeholder="Ein Rechteck ist 7 cm lang und 4 cm breit. Wie groß ist die Fläche?"></textarea></div>
+<div class="s4"><label for="a">Ergebnis als Zahl</label><input id="a" maxlength="14" inputmode="text" placeholder="28 oder 3,5 oder 3/4"></div>
+<div class="s8"><label for="h">Rechenweg oder Tipp (freiwillig)</label><input id="h" maxlength="120" placeholder="7 · 4 = 28"></div></div>
+<div class="z"><button id="sp">Hinzufügen</button><button type="button" class="h" id="ab" hidden>Abbrechen</button><span class="f" id="am" role="alert"></span></div></form></section>
+<section class="k"><h2>Meine Aufgaben <span id="n"></span></h2><ul id="l"></ul><p class="gr" id="leer">Noch keine Aufgaben.</p>
+<details style="margin-top:14px"><summary>Viele auf einmal einfügen</summary><p class="gr">Eine Aufgabe je Zeile, getrennt mit Strichpunkt: Welt (1 bis 3, 0 für alle); Klasse (0 für alle); Aufgabe; Ergebnis; Einheit; Rechenweg</p><textarea id="v" rows="5" placeholder="1; 5; 12 · 12; 144&#10;2; 7; 20 % von 85 €; 17; €; 85 : 5 = 17"></textarea><div class="z" style="margin-top:8px"><button type="button" class="h" id="ve">Einfügen</button><span class="f" id="vm" role="alert"></span></div></details></section>
+<section class="k"><h2>An die Klasse geben</h2><div class="r"><div class="s6"><label for="t">Name des Aufgabenpakets</label><input id="t" maxlength="40" placeholder="7b, Prozentrechnung"></div></div>
+<div class="z"><button class="g" id="te" type="button">Link und QR-Code erstellen</button><button class="h" id="hier" type="button">Auf diesem Gerät benutzen</button><span id="tm" role="status"></span></div>
+<div id="aus" hidden style="margin-top:16px"><div id="qr"></div><p class="gr" id="qm"></p><label for="li">Link</label><input id="li" readonly><div class="z" style="margin-top:10px"><button type="button" id="ko">Link kopieren</button></div>
+<p>Die Schüler*innen scannen den QR-Code oder öffnen den Link. Wer das Spiel als App auf dem Startbildschirm hat, tippt im Spiel auf „Aufgaben-Link“ und fügt den Link dort ein.</p><p class="gr">Neue Fassung mit gleichem Paketnamen ersetzt die alte.</p></div></section>
+<section class="k"><h2>Paket weiterbearbeiten</h2><label for="im">Link eines vorhandenen Pakets</label><div class="z"><input id="im" style="flex:1;min-width:220px"><button class="h" type="button" id="ib">Laden</button></div><p class="f" id="ims" role="alert"></p></section>
+</div>
+</main>
+<script src="qr.js?v=2701011517"></script><script src="paket.js?v=2701011517"></script>
+<script>
+const $=i=>document.getElementById(i),KEY='zw.lehrer';let S={titel:'',a:[]},nr=-1;
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const sichere=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let fehl=0,sperre=0;
+$('tf').onsubmit=async ev=>{ev.preventDefault();if(Date.now()<sperre){$('pm').textContent='Zu viele Versuche. Bitte eine Minute warten.';return}$('pm').textContent='';if(await Paket.passwort($('pw').value)){$('tor').hidden=true;$('innen').hidden=false;zeige()}else{$('pw').value='';$('pm').textContent='Das Passwort stimmt nicht.';if(++fehl>=5){fehl=0;sperre=Date.now()+60000}}};
+const WE={'-1':'Alle Welten',0:'Zahlental',1:'Marktstadt',2:'Vulkaninsel'};
+function zeige(){$('t').value=S.titel;$('n').textContent=S.a.length?'('+S.a.length+')':'';$('leer').hidden=S.a.length>0;$('l').replaceChildren(...S.a.map((x,i)=>{const li=document.createElement('li'),d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('div');b.textContent=x.f;s.className='gr';s.textContent='Ergebnis: '+x.e+(x.u?' '+x.u:'')+(x.h?'  ·  '+x.h:'');d.append(b,s);
+const m=document.createElement('span');m.className='m';m.textContent=WE[x.w]+' · '+(x.k?'Klasse '+x.k:'alle Klassen');const q=document.createElement('button');q.className='h k2';q.textContent='Ändern';q.onclick=()=>{nr=i;$('w').value=x.w;$('kl').value=x.k;$('e').value=x.u;$('f').value=x.f;$('a').value=x.e;$('h').value=x.h;$('ft').textContent='Aufgabe ändern';$('sp').textContent='Speichern';$('ab').hidden=false;$('f').focus()};
+const w=document.createElement('button');w.className='w';w.textContent='Löschen';w.onclick=()=>{S.a.splice(i,1);neu();sichere();zeige()};li.append(m,d,q,w);return li}))}
+function neu(){nr=-1;for(const i of['e','f','a','h'])$(i).value='';$('ft').textContent='Neue Aufgabe';$('sp').textContent='Hinzufügen';$('ab').hidden=true;$('am').textContent=''}
+$('ab').onclick=neu;
+$('af').onsubmit=ev=>{ev.preventDefault();const r=Paket.pruefe({w:+$('w').value,k:+$('kl').value,f:$('f').value,e:$('a').value,u:$('e').value,h:$('h').value});if(typeof r==='string'){$('am').textContent=r;return}if(nr<0&&S.a.length>=200){$('am').textContent='Mehr als 200 Aufgaben passen nicht in ein Paket.';return}if(nr<0)S.a.push(r);else S.a[nr]=r;const w=$('w').value,k=$('kl').value;neu();$('w').value=w;$('kl').value=k;sichere();zeige();$('f').focus()};
+$('ve').onclick=()=>{const g=[],b=[];$('v').value.split(/\n/).forEach((z,i)=>{if(!z.trim())return;const t=z.split(/;|\t/).map(x=>x.trim()),r=Paket.pruefe({w:(+t[0]||0)-1,k:+t[1]||0,f:t[2],e:t[3],u:t[4],h:t[5]});typeof r==='string'?b.push('Zeile '+(i+1)+': '+r):g.push(r)});if(b.length){$('vm').textContent=b.slice(0,3).join('  ');return}S.a=S.a.concat(g).slice(0,200);$('v').value='';$('vm').textContent='';sichere();zeige()};
+$('t').oninput=()=>{S.titel=$('t').value;sichere()};
+const paket=()=>({t:(S.titel||'Eigene Aufgaben').trim(),a:S.a});
+$('te').onclick=async()=>{if(!S.a.length){$('tm').textContent='Füge zuerst eine Aufgabe hinzu.';return}$('tm').textContent='';const u=new URL('./',location.href).href.split('#')[0]+'#'+await Paket.packe(paket());$('li').value=u;$('aus').hidden=false;$('qr').innerHTML='';try{const q=qrcode(0,'L');q.addData(u,'Byte');q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:8,scalable:true});$('qr').hidden=false;$('qm').textContent=q.getModuleCount()>125?'Der Code ist sehr fein. Mit weniger Aufgaben lässt er sich leichter scannen, oder du verschickst den Link.':''}catch(e){$('qr').hidden=true;$('qm').textContent='Für einen QR-Code sind es zu viele Aufgaben. Verschicke bitte den Link.'}};
+$('ko').onclick=async()=>{try{await navigator.clipboard.writeText($('li').value);$('ko').textContent='Kopiert'}catch(e){$('li').select();document.execCommand('copy')}setTimeout(()=>$('ko').textContent='Link kopieren',1600)};
+$('hier').onclick=()=>{if(!S.a.length){$('tm').textContent='Füge zuerst eine Aufgabe hinzu.';return}Paket.merke(paket());$('tm').className='o';$('tm').textContent='Die Aufgaben sind auf diesem Gerät im Spiel.'};
+$('ib').onclick=async()=>{const p=await Paket.lies($('im').value);if(!p){$('ims').textContent='In diesem Link steckt kein Aufgabenpaket.';return}if(S.a.length&&!confirm('Deine jetzige Liste wird ersetzt. Weiter?'))return;S={titel:p.t,a:p.a};sichere();zeige();$('im').value='';$('ims').textContent=''};
+</script>
+</body>
+</html>
